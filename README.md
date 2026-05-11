@@ -33,7 +33,7 @@ SodaVerse is an interactive web application that showcases 3D beverage can model
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/yourusername/sodaverse.git
+https://github.com/Chengkang1022/sodaverse-3d-viewer.git
 ```
 
 2. Serve the files using a local server. Examples:
