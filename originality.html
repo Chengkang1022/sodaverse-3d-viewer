@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Originality - SodaVerse</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <style>
+        .glass-nav { display: none !important; }
+        .page-content { margin-top: 0 !important; padding-top: 1rem !important; }
+    </style>
+</head>
+<body>
+    <nav class="glass-nav">
+        <div class="nav-container">
+            <a href="index.html" class="brand">
+                <i class="fas fa-cubes-stacked"></i>
+                <span>SodaVerse</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="sitemap.html">Sitemap</a></li>
+                <li><a href="originality.html" class="active">Originality</a></li>
+                <li><a href="references.html">References</a></li>
+            </ul>
+            <button class="mobile-toggle"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <div class="page-content">
+        <div class="page-header">
+            <h1>Statement of Originality</h1>
+            <p>Academic Integrity and Work Declaration</p>
+        </div>
+
+        <div class="text-content">
+            <h2><i class="fas fa-file-signature"></i> Declaration</h2>
+            <p>I hereby declare that the work presented in this website, SodaVerse 3D Model Viewer, is original and was created by me unless otherwise cited. All external resources used in this project are properly referenced in the References page.</p>
+            
+            <p>The following components of this project are original work:</p>
+            
+            <ul style="list-style: none; padding: 0; margin: 1.5rem 0;">
+                <li style="padding: 0.75rem 0; border-bottom: 1px solid var(--glass-border); display: flex; align-items: center; gap: 0.75rem;">
+                    <i class="fas fa-check-circle" style="color: var(--primary);"></i>
+                    <span>HTML structure and layout design</span>
+                </li>
+                <li style="padding: 0.75rem 0; border-bottom: 1px solid var(--glass-border); display: flex; align-items: center; gap: 0.75rem;">
+                    <i class="fas fa-check-circle" style="color: var(--primary);"></i>
+                    <span>CSS styling with glassmorphism effects</span>
+                </li>
+                <li style="padding: 0.75rem 0; border-bottom: 1px solid var(--glass-border); display: flex; align-items: center; gap: 0.75rem;">
+                    <i class="fas fa-check-circle" style="color: var(--primary);"></i>
+                    <span>JavaScript functionality and Three.js integration</span>
+                </li>
+                <li style="padding: 0.75rem 0; border-bottom: 1px solid var(--glass-border); display: flex; align-items: center; gap: 0.75rem;">
+                    <i class="fas fa-check-circle" style="color: var(--primary);"></i>
+                    <span>Custom 3D model viewer interactions</span>
+                </li>
+                <li style="padding: 0.75rem 0; display: flex; align-items: center; gap: 0.75rem;">
+                    <i class="fas fa-check-circle" style="color: var(--primary);"></i>
+                    <span>Responsive design implementation</span>
+                </li>
+            </ul>
+            
+            <h2 style="margin-top: 2rem;"><i class="fas fa-external-link-alt"></i> Third-Party Resources</h2>
+            <p>This project utilizes the following open-source libraries and resources:</p>
+            
+            <ul style="list-style: none; padding: 0; margin: 1rem 0;">
+                <li style="padding: 0.5rem 0; color: var(--text-muted);">
+                    <strong style="color: var(--primary);">Three.js</strong> - 3D graphics library (MIT License)
+                </li>
+                <li style="padding: 0.5rem 0; color: var(--text-muted);">
+                    <strong style="color: var(--primary);">Font Awesome</strong> - Icon library (Font Awesome Free License)
+                </li>
+                <li style="padding: 0.5rem 0; color: var(--text-muted);">
+                    <strong style="color: var(--primary);">Google Fonts</strong> - Outfit font family
+                </li>
+                <li style="padding: 0.5rem 0; color: var(--text-muted);">
+                    <strong style="color: var(--primary);">Blender</strong> - 3D modeling software (GPL License)
+                </li>
+            </ul>
+            
+            <p style="margin-top: 2rem; color: var(--text-muted); font-style: italic;">
+                By accessing and using this website, you agree to respect the intellectual property rights of the original creator. This work is submitted for academic assessment purposes.
+            </p>
+        </div>
+    </div>
+
+    <script src="assets/js/audio.js"></script>
+    <script>
+        document.querySelector('.mobile-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-menu').classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

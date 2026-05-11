@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sitemap - SodaVerse</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <style>
+        .glass-nav { display: none !important; }
+        .page-content { margin-top: 0 !important; padding-top: 1rem !important; }
+    </style>
+</head>
+<body>
+    <nav class="glass-nav">
+        <div class="nav-container">
+            <a href="index.html" class="brand">
+                <i class="fas fa-cubes-stacked"></i>
+                <span>SodaVerse</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="sitemap.html" class="active">Sitemap</a></li>
+                <li><a href="originality.html">Originality</a></li>
+                <li><a href="references.html">References</a></li>
+            </ul>
+            <button class="mobile-toggle"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <div class="page-content">
+        <div class="page-header">
+            <h1>Site Map</h1>
+            <p>Website Structure and Navigation</p>
+        </div>
+
+        <div class="content-grid">
+            <div class="content-card span-2-columns">
+                <h2><i class="fas fa-sitemap"></i> Main Navigation</h2>
+                <ul class="sitemap-list">
+                    <li><a href="index.html"><i class="fas fa-cube"></i> Home</a></li>
+                    <li><a href="about.html"><i class="fas fa-info-circle"></i> About - Project information and features</a></li>
+                    <li><a href="sitemap.html"><i class="fas fa-sitemap"></i> Sitemap - This page</a></li>
+                    <li><a href="originality.html"><i class="fas fa-file-signature"></i> Originality - Academic integrity statement</a></li>
+                    <li><a href="references.html"><i class="fas fa-link"></i> References - Technical resources and citations</a></li>
+                </ul>
+            </div>
+
+            <div class="content-card">
+                <h3><i class="fas fa-cube"></i> Home</h3>
+                <ul>
+                    <li><i class="fas fa-check"></i> Model selection (3 default models)</li>
+                    <li><i class="fas fa-check"></i> Custom GLB file upload</li>
+                    <li><i class="fas fa-check"></i> Auto rotation toggle</li>
+                    <li><i class="fas fa-check"></i> Wireframe view</li>
+                    <li><i class="fas fa-check"></i> Lighting control</li>
+                    <li><i class="fas fa-check"></i> Camera angle presets</li>
+                </ul>
+            </div>
+
+            <div class="content-card">
+                <h3><i class="fas fa-info-circle"></i> About Page</h3>
+                <ul>
+                    <li><i class="fas fa-check"></i> Project overview</li>
+                    <li><i class="fas fa-check"></i> Technology stack</li>
+                    <li><i class="fas fa-check"></i> Platform compatibility</li>
+                    <li><i class="fas fa-check"></i> Feature highlights</li>
+                    <li><i class="fas fa-check"></i> Design information</li>
+                </ul>
+            </div>
+
+            <div class="content-card">
+                <h3><i class="fas fa-file-signature"></i> Originality</h3>
+                <ul>
+                    <li><i class="fas fa-check"></i> Declaration of original work</li>
+                    <li><i class="fas fa-check"></i> Third-party resources</li>
+                    <li><i class="fas fa-check"></i> Attribution</li>
+                </ul>
+            </div>
+
+            <div class="content-card">
+                <h3><i class="fas fa-link"></i> References</h3>
+                <ul>
+                    <li><i class="fas fa-check"></i> Three.js documentation</li>
+                    <li><i class="fas fa-check"></i> WebGL resources</li>
+                    <li><i class="fas fa-check"></i> Learning materials</li>
+                    <li><i class="fas fa-check"></i> Tool references</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/audio.js"></script>
+    <script>
+        document.querySelector('.mobile-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-menu').classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

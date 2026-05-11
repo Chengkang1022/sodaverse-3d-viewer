@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SodaVerse</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+        }
+        .glass-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+        .main-iframe {
+            width: 100%;
+            height: calc(100vh - 60px);
+            border: none;
+            margin-top: 60px;
+            display: block;
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <nav class="glass-nav">
+        <div class="nav-container">
+            <a href="javascript:void(0)" class="brand" onclick="loadPage('viewer.html')">
+                <i class="fas fa-cubes-stacked"></i>
+                <span>SodaVerse</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="javascript:void(0)" onclick="loadPage('viewer.html')" class="active">Home</a></li>
+                <li><a href="javascript:void(0)" onclick="loadPage('about.html')">About</a></li>
+                <li><a href="javascript:void(0)" onclick="loadPage('sitemap.html')">Sitemap</a></li>
+                <li><a href="javascript:void(0)" onclick="loadPage('originality.html')">Originality</a></li>
+                <li><a href="javascript:void(0)" onclick="loadPage('references.html')">References</a></li>
+                <li><a href="https://github.com/username/sodaverse-3d-viewer" target="_blank"><i class="fab fa-github"></i> GitHub</a></li>
+            </ul>
+            <button class="mobile-toggle"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <iframe id="contentFrame" class="main-iframe" src="viewer.html"></iframe>
+
+    <script src="assets/js/audio.js"></script>
+    <script>
+        function loadPage(page) {
+            document.getElementById('contentFrame').src = page;
+            document.querySelector('.nav-menu').classList.remove('active');
+        }
+
+        document.querySelector('.mobile-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-menu').classList.toggle('active');
+        });
+
+        // Set active nav item based on iframe src
+        document.getElementById('contentFrame').addEventListener('load', function() {
+            var src = this.src.split('/').pop();
+            document.querySelectorAll('.nav-menu a').forEach(function(link) {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === src) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

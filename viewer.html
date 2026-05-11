@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SodaVerse - 3D Model Viewer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <style>
+        .glass-nav { display: none !important; }
+        .app-layout { margin-top: 0 !important; height: 100vh !important; }
+    </style>
+    <script>
+        // Check if in iframe
+        if (window.self !== window.parent) {
+            document.addEventListener('DOMContentLoaded', function() {
+                document.body.classList.add('iframe-mode');
+            });
+        }
+    </script>
+    <script>
+        // User Agent detection - use UMD for mobile, ES modules for desktop
+        var isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        
+        if (isMobile) {
+            // Mobile: use UMD versions directly (more reliable)
+            document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>');
+            document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"><\/script>');
+            
+            // Wait for scripts to load then load app.js
+            var checkReady = setInterval(function() {
+                if (typeof THREE !== 'undefined' && typeof THREE.GLTFLoader !== 'undefined') {
+                    clearInterval(checkReady);
+                    window.THREE = THREE;
+                    window.GLTFLoader = THREE.GLTFLoader;
+                    window.appLoaded = 'umd';
+                    
+                    var app = document.createElement('script');
+                    app.src = 'assets/js/app.js';
+                    document.head.appendChild(app);
+                }
+            }, 50);
+        } else {
+            // Desktop: use ES modules with importmap
+            document.write('<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }<\/script>');
+            document.write('<script type="module">import * as THREE from "three"; import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js"; window.THREE = THREE; window.GLTFLoader = GLTFLoader; window.appLoaded = "esmodule"; var app = document.createElement("script"); app.src = "assets/js/app.js"; document.head.appendChild(app);<\/script>');
+        }
+    </script>
+</head>
+<body class="viewer-page">
+    <nav class="glass-nav">
+        <div class="nav-container">
+            <a href="index.html" class="brand">
+                <i class="fas fa-cubes-stacked"></i>
+                <span>SodaVerse</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="sitemap.html">Sitemap</a></li>
+                <li><a href="originality.html">Originality</a></li>
+                <li><a href="references.html">References</a></li>
+            </ul>
+            <button class="mobile-toggle"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3>Models</h3>
+                <div class="model-list">
+                    <button class="model-btn active" data-model="0" data-short="1">
+                        <i class="fas fa-bottle-water"></i>
+                        <span>Cola-FruttiPop</span>
+                    </button>
+                    <button class="model-btn" data-model="1" data-short="2">
+                        <i class="fas fa-bottle-droplet"></i>
+                        <span>Cola-Blueberry</span>
+                    </button>
+                    <button class="model-btn" data-model="2" data-short="3">
+                        <i class="fas fa-wine-bottle"></i>
+                        <span>Cola-GrapeFusion</span>
+                    </button>
+                    <button class="model-btn upload-btn" id="uploadTrigger" data-short="+">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <span>Upload GLB</span>
+                    </button>
+                </div>
+                <input type="file" id="glbUpload" accept=".glb,.gltf" hidden>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Controls</h3>
+                <div class="control-grid">
+                    <button class="control-btn active" data-control="rotation" title="Auto Rotation">
+                        <i class="fas fa-sync"></i>
+                    </button>
+                    <button class="control-btn" data-control="wireframe" title="Wireframe">
+                        <i class="fas fa-border-all"></i>
+                    </button>
+                    <button class="control-btn active" data-control="light" title="Lighting">
+                        <i class="fas fa-lightbulb"></i>
+                    </button>
+                    <button class="control-btn" data-control="animation" title="Play Model Animation - For models with built-in animations">
+                        <i class="fas fa-play"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Camera</h3>
+                <div class="control-grid">
+                    <button class="control-btn" data-control="front" title="Front">
+                        <i class="fas">F</i>
+                    </button>
+                    <button class="control-btn" data-control="back" title="Back">
+                        <i class="fas">B</i>
+                    </button>
+                    <button class="control-btn" data-control="top" title="Top">
+                        <i class="fas">T</i>
+                    </button>
+                    <button class="control-btn" data-control="bottom" title="Bottom">
+                        <i class="fas">B</i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="sidebar-section model-info-section">
+                <div class="info-item">
+                    <i class="fas fa-cube"></i>
+                    <div>
+                        <small>Current Model</small>
+                        <strong id="modelName">Cola Classic</strong>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-mouse"></i>
+                    <div>
+                        <small>Interactions</small>
+                        <span>Drag to rotate</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-viewer">
+            <div class="canvas-wrapper">
+                <div id="model-container"></div>
+                <div class="loading-overlay" id="loadingOverlay">
+                    <div class="loader"></div>
+                    <span>Loading...</span>
+                </div>
+                <div class="viewer-nav">
+                    <button class="nav-btn prev-btn" title="Previous">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="nav-btn next-btn" title="Next">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="assets/js/audio.js"></script>
+    <script>
+        document.querySelector('.mobile-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-menu').classList.toggle('active');
+        });
+    </script>
+</body>
+</html>
